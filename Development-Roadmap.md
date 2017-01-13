@@ -11,7 +11,7 @@ We also have a series of releases, which are the releases from "master" which co
 
 All development should take place within feature branches of the code. Please create a new branch in which to develop your feature. Ensure that you write unit tests to test this feature. Once you are happy, and all of your unit tests pass, then please issue a pull request to ask for your feature branch to be merged into "devel". One of the Sire release managers will then review your code, your unit tests and will manage the merge. If there are any issues, the Sire release manager will discuss these with you via the discussion on GitHub that is initiated by the pull request.
 
-Note, the unit tests for your code will need to be migrated into the [SireUnitTests](https://github.com/michellab/SireUnitTests). The Sire release managers can help you do this. Alternatively, see the [README.md](https://github.com/michellab/SireUnitTests/README.md) file in [SireUnitTests](https://github.com/michellab/SireUnitTests) for instructions on how to properly add in new tests.
+Note, the unit tests for your code will need to be migrated into the [SireUnitTests](https://github.com/michellab/SireUnitTests). The Sire release managers can help you do this. Alternatively, see the [README.md](https://github.com/michellab/SireUnitTests/blob/devel/README.md) file in [SireUnitTests](https://github.com/michellab/SireUnitTests) for instructions on how to properly add in new tests.
 
 ## Release strategy
 
@@ -45,4 +45,3 @@ Sometimes, small bugs may be found with fixes that cannot wait until the next fo
 ## Feature planning
 
 Please record all features you are developing on [this page](https://github.com/michellab/Sire/wiki/Development-Roadmap). This will allow us all to know what is being developed, and to plan what is being included with each release.
-
