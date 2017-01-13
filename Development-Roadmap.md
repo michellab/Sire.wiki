@@ -44,5 +44,5 @@ Sometimes, small bugs may be found with fixes that cannot wait until the next fo
 
 ## Feature planning
 
-
+Please record all features you are developing on [this page](https://github.com/michellab/Sire/wiki/Development-Roadmap). This will allow us all to know what is being developed, and to plan what is being included with each release.
 
