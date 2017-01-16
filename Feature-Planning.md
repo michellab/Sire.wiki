@@ -11,6 +11,9 @@ Protein moves, particularly backbone moves are a bottleneck. Code needs to be pr
 ## FEATURE: Gromacs parser - Owner: chryswoods / branch: to be created
 We need to have a Gromacs file reader. Either code developed for FESetup needs merging in, or a new parser written.
 
+## FEATURE: Simulation progress and flushing stdout - Owner: chryswoods / branch: to be created
+Sire needs to give out more information about simulation progress, and to also make sure that the stdout is flushed regularly. I would like to create a handle for simulations to report progress via a progress bar (similar to the progress bar used in parts of X-swap). I'd also like to ensure that Sire flushes stdout after every print.
+
 # Features / bugfixes being developed for 2017.2
 
 # Features / bugfixes being developed for 2017.3
@@ -18,4 +21,3 @@ We need to have a Gromacs file reader. Either code developed for FESetup needs m
 # Features / bugfixes being developed for 2017.4
 
 # Features / bugfixes being developed with no planned release date
-
