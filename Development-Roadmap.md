@@ -13,6 +13,46 @@ All development should take place within feature branches of the code. Please cr
 
 Note, the unit tests for your code will need to be migrated into the [SireUnitTests](https://github.com/michellab/SireUnitTests). The Sire release managers can help you do this. Alternatively, see the [README.md](https://github.com/michellab/SireUnitTests/blob/devel/README.md) file in [SireUnitTests](https://github.com/michellab/SireUnitTests) for instructions on how to properly add in new tests.
 
+## Creating your own Feature Branch
+
+To create a feature branch into which you can develop code, please follow these instructions:
+
+* Check out the latest version of the "devel" branch using on your own machine;
+
+```
+cd Sire
+git checkout devel
+git pull
+```
+
+* Now create the new feature branch on your own machine using;
+
+```
+git checkout -b [name of your branch]
+````
+
+where you replace `[name of your branch]` with the name that you want to use. This name should be unique, and should provide some clue as to the feature you are wanting to create. For example, if I was creating a feature branch to create a new parser, I may choose the name "new_parser". The command would then be `git checkout -b new_parser`.
+
+* Now push this branch onto GitHub using;
+
+```
+git push origin [name of your branch]
+```
+
+e.g. for the `new_parser` branch this would be `git push origin new_parser`.
+
+* Finally, make sure that changes to the branch on GitHub are tracked locally by typing;
+
+```
+git branch --set-upstream-to=origin/[name of your branch] [name of your branch]
+```
+
+e.g. for the `new_parser` branch, the command would be `git branch --set-upstream-to=origin/new_parser`. If this works, you should see output something similar to;
+
+```
+Branch new_parser set up to track remote branch new_parser from origin.
+```
+
 ## Release strategy
 
 Sire is developed using a continuous integration model. This means that all commits to the GitHub repository are automatically tested via complete compilation and then full running of all unit tests using the [Travis-CI](https://travis-ci.org) service. It is a strong goal of the project that *all* commits to the "devel" branch successfully complete testing on Travis. It is a mandatory requirement that merges to "master" pass all tests.
