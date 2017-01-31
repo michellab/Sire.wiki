@@ -5,9 +5,6 @@ Please use this page to identify the features or bugfixes that you are currently
 ## FEATURE: Gromacs parser - Owner: chryswoods / branch: new_parser
 We need to have a Gromacs file reader. Either code developed for FESetup needs merging in, or a new parser written. As part of writing this, I am also creating a new Amber reader/writer. This is to speed it up (the new parser reads in parallel), and also (1) because the Gromacs and Amber parsers will share a lot of backend code, and reimplementing Amber gives me a chance to fully understand what is needed, (2) because I want to add Amber writers, and add support for modern rst/crd files. Currently my Amber crd writer is a hack, and (3) I want to add in support for a progress bar, as reading/writing files currently makes Sire look like it has crashed.
 
-## FEATURE: Optimisation of protein moves - Owner: chryswoods / branch: to be created
-Protein moves, particularly backbone moves are a bottleneck. Code needs to be profiled and optimised in this area.
-
 ## FEATURE: Simulation progress and flushing stdout - Owner: chryswoods / branch: new_parser
 Sire needs to give out more information about simulation progress, and to also make sure that the stdout is flushed regularly. I would like to create a handle for simulations to report progress via a progress bar (similar to the progress bar used in parts of X-swap). I'd also like to ensure that Sire flushes stdout after every print. The progress bar will be prototyped with the new file parsers, so will be in new_parser branch.
 
@@ -15,6 +12,44 @@ Sire needs to give out more information about simulation progress, and to also m
 
 ## BUGFIX: Update the Parameter system with types - Owner: chryswoods / branch: to be created
 The parameter system used for user options doesn't preserve or check type. This needs to be fixed, so that residue names that are numbers are parsed as strings, and so that, e.g. lengths are not passed in when masses are requested.
+
+## FEATURE: Better handling on bonding in molecules, and calculation of formal charges - Owner: chryswoods / branch: to be created
+There is a need to be able to calculate formal charges on atoms. Heuristics need to be developed. To help, it must be easier to query the bonding within a molecule. I am proposing to create a query interface, called AtomBonding, e.g.
+
+AtomBonding a = atom.bonding(map)
+AtomBondingSet bonded = a.bondedAtoms();
+AtomBondingSet carbons = a.bondedAtoms( Element("C") );
+
+if (atom.property<Element>() == Element("C") and atom.bonding().nBonded( Element("O") ) == 2)
+{
+   // this may be a CO2 group
+   if (atom.bonding().bondedAtoms( Element("O") ).onlyBondedTo(atom))
+   {
+       // the oxygens are only bonded to this carbon, so this is a CO2 group
+   }
+}
+
+I'd also like the AtomBonding class to have a query interface so that we can recognise common functional groups, i.e.
+
+carboxylates = molecule.bonding().find( "-CO2" );
+
+or
+
+if (atom.bonding().inRing())
+{
+    if (atom.bonding().nRings() == 1 and atom.bonding().ringCount() == 6)
+    {
+        //this is a 6 membered ring
+        AtomBondingSet ring = atom.bonding().ring();
+        if (ring.allAtomsAre( Element("C")) and ring.allAtomsHaveNBonds(3))
+        {
+            //this is likely to be an aromatic benzene ring
+        }
+    }
+}
+
+## FEATURE: Optimisation of protein moves - Owner: chryswoods / branch: to be created
+Protein moves, particularly backbone moves are a bottleneck. Code needs to be profiled and optimised in this area.
 
 # Features / bugfixes being developed for 2017.3
 
