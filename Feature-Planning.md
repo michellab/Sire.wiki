@@ -16,6 +16,7 @@ The parameter system used for user options doesn't preserve or check type. This 
 ## FEATURE: Better handling on bonding in molecules, and calculation of formal charges - Owner: chryswoods / branch: to be created
 There is a need to be able to calculate formal charges on atoms. Heuristics need to be developed. To help, it must be easier to query the bonding within a molecule. I am proposing to create a query interface, called AtomBonding, e.g.
 
+```
 AtomBonding a = atom.bonding(map)
 AtomBondingSet bonded = a.bondedAtoms();
 AtomBondingSet carbons = a.bondedAtoms( Element("C") );
@@ -28,13 +29,16 @@ if (atom.property<Element>() == Element("C") and atom.bonding().nBonded( Element
        // the oxygens are only bonded to this carbon, so this is a CO2 group
    }
 }
-
+```
 I'd also like the AtomBonding class to have a query interface so that we can recognise common functional groups, i.e.
 
+```
 carboxylates = molecule.bonding().find( "-CO2" );
+```
 
 or
 
+```
 if (atom.bonding().inRing())
 {
     if (atom.bonding().nRings() == 1 and atom.bonding().ringCount() == 6)
@@ -47,6 +51,7 @@ if (atom.bonding().inRing())
         }
     }
 }
+```
 
 ## FEATURE: Optimisation of protein moves - Owner: chryswoods / branch: to be created
 Protein moves, particularly backbone moves are a bottleneck. Code needs to be profiled and optimised in this area.
