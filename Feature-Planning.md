@@ -10,6 +10,34 @@ Sire needs to give out more information about simulation progress, and to also m
 
 # Features / bugfixes being developed for 2017.2
 
+## FEATURE: Easier editing and creation of molecules in Python - Owner: chryswoods / branch: to be created
+The CutGroup is a necessary part of the machinery in Sire to optimise MC moves, but it gets in the way of users when they are creating molecules from scratch in Python. Atoms have to be added to CutGroups, and have to be added to Residues, meaning that a CutGroup has to be made first. Instead, I want to change it so that CutGroups are as hidden as possible from users, and that atoms will automatically add to the last-created CutGroup and last-created Residue when they are created (and will auto-create a CutGroup and Residue if none currently exist). This will support Python code like;
+
+```python
+from Sire.Mol import *
+from Sire.Maths import *
+from Sire.MM import *
+from Sire.Units import *
+
+sodium = Atom("Sodium").edit() \
+            .setProperty("coordinates", Vector(0,0,0)) \
+            .setProperty("charge", +1*mod_electron) \
+            .setProperty("LJ", LJParameter(2*angstrom, 0.15*kcal_per_mol)).commit()
+
+chloride = Atom("Chloride").edit() \
+            .setProperty("coordinates", Vector(2,0,0)) \
+            .setProperty("charge", -1*mod_electron) \
+            .setProperty("LJ", LJParameter(3*angstrom, 0.18*kcal_per_mol)).commit()
+
+ff = InterFF()
+
+for i in range(0,100):
+    ff.add( sodium.duplicate().move( 2 * i * Vector(0,1,0) ) )
+    ff.add( chloride.duplicate().move( 2 * i * Vector(0,1,0) + Vector(0,1,0) ) )
+
+energy = ff.energy()
+```
+
 ## BUGFIX: Update the Parameter system with types - Owner: chryswoods / branch: to be created
 The parameter system used for user options doesn't preserve or check type. This needs to be fixed, so that residue names that are numbers are parsed as strings, and so that, e.g. lengths are not passed in when masses are requested.
 
