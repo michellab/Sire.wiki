@@ -38,8 +38,8 @@ for i in range(0,100):
 energy = ff.energy()
 ```
 
-## BUGFIX: Update the Parameter system with types - Owner: chryswoods / branch: to be created
-The parameter system used for user options doesn't preserve or check type. This needs to be fixed, so that residue names that are numbers are parsed as strings, and so that, e.g. lengths are not passed in when masses are requested.
+## FEATURE: Update the Parameter system with types and have checker to find incompatible options - Owner: Unknown / branch: to be created
+The parameter system used for user options doesn't preserve or check type. This needs to be fixed, so that residue names that are numbers are parsed as strings, and so that, e.g. lengths are not passed in when masses are requested. Also, the Parameter system needs to have a concept of valid combinations of inputs, and also mistyped options, so that the config for a simulation can be validated before run (when it may be too late)
 
 ## FEATURE: Better handling on bonding in molecules, and calculation of formal charges - Owner: chryswoods / branch: to be created
 There is a need to be able to calculate formal charges on atoms. Heuristics need to be developed. To help, it must be easier to query the bonding within a molecule. I am proposing to create a query interface, called AtomBonding, e.g.
