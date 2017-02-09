@@ -89,3 +89,7 @@ Protein moves, particularly backbone moves are a bottleneck. Code needs to be pr
 # Features / bugfixes being developed for 2017.4
 
 # Features / bugfixes being developed with no planned release date
+
+## FEATURE: Improve SireUnits - Owner: Unknown / branch: to be created
+
+The SireUnits are powerful, but can be difficult to use in Python. There are some mathematical operations which work with units, but others which force you to drop to floats. This needs to be better exposed, and also made interoperable with other packages unit systems (i.e. allow seamless interconversion with OpenMM).
