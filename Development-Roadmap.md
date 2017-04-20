@@ -61,7 +61,7 @@ This means that development should be conducted in a feature branch, with a pull
 
 Because of this process, the majority of commits to "devel" represent working, releasable versions of Sire. *ALL* commits to "master" represent working, releasable versions of Sire.
 
-To formalise releases, we will package up source and binary versions of Sire every 3 months. These releases will be labelled year.release.patch, i.e. 2016.2 is the second release of 2016, and 2016.3.1 is the first patch version of the third release of 2016 (note that the first release has patch number 0, and can be dropped).
+To formalise releases, we will package up source and binary versions of Sire roughly every 4 months. These releases will be labelled year.release.patch, i.e. 2016.2 is the second release of 2016, and 2016.3.1 is the first patch version of the third release of 2016 (note that the first release has patch number 0, and can be dropped).
 
 ## Release Schedule
 
@@ -69,12 +69,10 @@ To formalise releases, we will package up source and binary versions of Sire eve
 * One week before release: The Sire release managers will merge the working code into "master", build final binaries and final source releases. Documentation and website will be updated.
 * Release day: The release will be made public.
 
-The next four Sire release dates will be;
+The next two proposed Sire release dates will be;
 
-* 2017.1 : 24 March 2017 - no pull requests accepted after 3 March
 * 2017.2 : 23 June 2017 - no pull requests accepted after 2 June
-* 2017.3 : 1 September 2017 - no pull requests accepted after 11 August
-* 2017.4 : 15 December 2017 - no pull requests accepted after 24 November
+* 2017.3 : 15 December 2017 - no pull requests accepted after 24 November
 
 If your feature branch is not ready to merge before the pull request cutoff date for a release, then it will be deferred into the next release.
 
