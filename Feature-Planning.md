@@ -1,6 +1,6 @@
 Please use this page to identify the features or bugfixes that you are currently developing (where a bugfix is, e.g. a large piece of work needed to address a current problem with Sire). Please give an indication as to which of the next four Sire releases you plan to merge this feature. Note that we will use the below to populate the "CHANGELOG" in Sire, and to provide some release notes to explain for users to understand what has changed in each release.
 
-#Features / bugfixes being developed for 2017.2
+# Features / bugfixes being developed for 2017.2
 
 ## FEATURE: Gromacs parser - Owner: chryswoods / branch: new_parser
 We need to have a Gromacs file reader. Either code developed for FESetup needs merging in, or a new parser written. As part of writing this, I am also creating a new Amber reader/writer. This is to speed it up (the new parser reads in parallel), and also (1) because the Gromacs and Amber parsers will share a lot of backend code, and reimplementing Amber gives me a chance to fully understand what is needed, (2) because I want to add Amber writers, and add support for modern rst/crd files. Currently my Amber crd writer is a hack, and (3) I want to add in support for a progress bar, as reading/writing files currently makes Sire look like it has crashed.
