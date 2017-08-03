@@ -1,16 +1,26 @@
 Please use this page to identify the features or bugfixes that you are currently developing (where a bugfix is, e.g. a large piece of work needed to address a current problem with Sire). Please give an indication as to which of the next four Sire releases you plan to merge this feature. Note that we will use the below to populate the "CHANGELOG" in Sire, and to provide some release notes to explain for users to understand what has changed in each release.
 
-# Features / bugfixes being developed for 2017.2
+# 2017.2 Release (1st September 2017, Pull's closed from 11th August)
 
-## FEATURE: Gromacs parser - Owner: chryswoods / branch: new_parser
-We need to have a Gromacs file reader. Either code developed for FESetup needs merging in, or a new parser written. As part of writing this, I am also creating a new Amber reader/writer. This is to speed it up (the new parser reads in parallel), and also (1) because the Gromacs and Amber parsers will share a lot of backend code, and reimplementing Amber gives me a chance to fully understand what is needed, (2) because I want to add Amber writers, and add support for modern rst/crd files. Currently my Amber crd writer is a hack, and (3) I want to add in support for a progress bar, as reading/writing files currently makes Sire look like it has crashed.
+## FEATURE: Improved Amber format readers and writers - COMPLETE
 
-## FEATURE: Simulation progress and flushing stdout - Owner: chryswoods / branch: new_parser
-Sire needs to give out more information about simulation progress, and to also make sure that the stdout is flushed regularly. I would like to create a handle for simulations to report progress via a progress bar (similar to the progress bar used in parts of X-swap). I'd also like to ensure that Sire flushes stdout after every print. The progress bar will be prototyped with the new file parsers, so will be in new_parser branch.
+The MoleculeParser framework has been created to support reading and writing of molecules in lots of different formats. The first set of formats that have been completed are Amber Prmtop, Amber Rst7 and Amber Rst/Trj. The parsers work in parallel, with file formats automatically detected by the parser, e.g. system = MoleculeParser.read( "file.prm", "file.rst" ) will automatically do the right thing.
 
-# Features / bugfixes being developed for 2017.3
+# 2017.3 Release (15th December 2017, Pull's closed from 24th November)
 
-## FEATURE: Easier editing and creation of molecules in Python - Owner: chryswoods / branch: to be created
+## FEATURE: PDB and Mol2 parsers - Owner: lesterhedges / branch: mol2pdb
+Development of PDB and Mol2 readers and writers.
+
+## FEATURE: Gromacs parser - Owner: chryswoods / branch: gromacs
+Development of Gromacs readers and writers.
+
+## FEATURE: Charmm parser - Owner: lesterhedges / branch: charmm
+Development of Charmm rst/prm readers and writers.
+
+## INFRASTRUCTURE: Making Sire into a fully fledged Anaconda package - Owner: chryswoods
+The port into Anaconda needs completing, so that "conda install sire" will work with any conda install.
+
+## FEATURE: Easier editing and creation of molecules in Python - Owner: chryswoods
 The CutGroup is a necessary part of the machinery in Sire to optimise MC moves, but it gets in the way of users when they are creating molecules from scratch in Python. Atoms have to be added to CutGroups, and have to be added to Residues, meaning that a CutGroup has to be made first. Instead, I want to change it so that CutGroups are as hidden as possible from users, and that atoms will automatically add to the last-created CutGroup and last-created Residue when they are created (and will auto-create a CutGroup and Residue if none currently exist). This will support Python code like;
 
 ```python
@@ -38,10 +48,15 @@ for i in range(0,100):
 energy = ff.energy()
 ```
 
-## FEATURE: Update the Parameter system with types and have checker to find incompatible options - Owner: Unknown / branch: to be created
+# Wishlist items not assigned to any person or future release
+
+## WISHLIST: Simulation progress and flushing stdout - Owner: Unclaimed
+Sire needs to give out more information about simulation progress, and to also make sure that the stdout is flushed regularly. I would like to create a handle for simulations to report progress via a progress bar (similar to the progress bar used in parts of X-swap). I'd also like to ensure that Sire flushes stdout after every print. The progress bar will be prototyped with the new file parsers, so will be in new_parser branch.
+
+## WISHLIST: Update the Parameter system with types and have checker to find incompatible options - Owner: Unclaimed
 The parameter system used for user options doesn't preserve or check type. This needs to be fixed, so that residue names that are numbers are parsed as strings, and so that, e.g. lengths are not passed in when masses are requested. Also, the Parameter system needs to have a concept of valid combinations of inputs, and also mistyped options, so that the config for a simulation can be validated before run (when it may be too late)
 
-## FEATURE: Better handling on bonding in molecules, and calculation of formal charges - Owner: chryswoods / branch: to be created
+## WISHLIST: Better handling on bonding in molecules, and calculation of formal charges - Owner: Unclaimed
 There is a need to be able to calculate formal charges on atoms. Heuristics need to be developed. To help, it must be easier to query the bonding within a molecule. I am proposing to create a query interface, called AtomBonding, e.g.
 
 ```
@@ -81,9 +96,10 @@ if (atom.bonding().inRing())
 }
 ```
 
-## FEATURE: Optimisation of protein moves - Owner: chryswoods / branch: to be created
-Protein moves, particularly backbone moves are a bottleneck. Code needs to be profiled and optimised in this area.
-
-## FEATURE: Improve SireUnits - Owner: Unknown / branch: to be created
-
+## WISHLIST: Improve SireUnits - Owner: Unknown / branch: to be created
 The SireUnits are powerful, but can be difficult to use in Python. There are some mathematical operations which work with units, but others which force you to drop to floats. This needs to be better exposed, and also made interoperable with other packages unit systems (i.e. allow seamless interconversion with OpenMM).
+
+# Performance improvements not assigned to any person or future release
+
+## PERFORMANCE: Optimisation of protein moves - Owner: chryswoods / branch: to be created
+Protein moves, particularly backbone moves are a bottleneck. Code needs to be profiled and optimised in this area.
