@@ -1,6 +1,6 @@
 Please use this page to identify the features or bugfixes that you are currently developing (where a bugfix is, e.g. a large piece of work needed to address a current problem with Sire). Please give an indication as to which of the next four Sire releases you plan to merge this feature. Note that we will use the below to populate the "CHANGELOG" in Sire, and to provide some release notes to explain for users to understand what has changed in each release.
 
-# 2018.1 Plans - pull request closes 2
+# 2018.1 Plans - pull request closes 23 March 2018
 
 ## Finish gromacs GroTop parser (writing) - Owner: chryswoods
 Need to finish the GroTop parser. Currently can only read files. Need to add writing.
