@@ -1,21 +1,9 @@
 Please use this page to identify the features or bugfixes that you are currently developing (where a bugfix is, e.g. a large piece of work needed to address a current problem with Sire). Please give an indication as to which of the next four Sire releases you plan to merge this feature. Note that we will use the below to populate the "CHANGELOG" in Sire, and to provide some release notes to explain for users to understand what has changed in each release.
 
-# 2017.2 Release (1st September 2017, Pull's closed from 11th August)
+# 2018.1 Plans - pull request closes 2
 
-## FEATURE: Improved Amber format readers and writers - COMPLETE
-
-The MoleculeParser framework has been created to support reading and writing of molecules in lots of different formats. The first set of formats that have been completed are Amber Prmtop, Amber Rst7 and Amber Rst/Trj. The parsers work in parallel, with file formats automatically detected by the parser, e.g. system = MoleculeParser.read( "file.prm", "file.rst" ) will automatically do the right thing.
-
-# 2017.3 Release (15th December 2017, Pull's closed from 24th November)
-
-## FEATURE: PDB and Mol2 parsers - Owner: lesterhedges / branch: mol2pdb
-Development of PDB and Mol2 readers and writers.
-
-## FEATURE: Gromacs parser - Owner: chryswoods / branch: gromacs
-Development of Gromacs readers and writers.
-
-## FEATURE: Charmm parser - Owner: lesterhedges / branch: charmm
-Development of Charmm rst/prm readers and writers.
+## Finish gromacs GroTop parser (writing) - Owner: chryswoods
+Need to finish the GroTop parser. Currently can only read files. Need to add writing.
 
 ## INFRASTRUCTURE: Making Sire into a fully fledged Anaconda package - Owner: chryswoods
 The port into Anaconda needs completing, so that "conda install sire" will work with any conda install.
