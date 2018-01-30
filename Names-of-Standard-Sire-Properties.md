@@ -63,6 +63,6 @@ s = MoleculeParser.read("file.top", "file.crd", \
 # print the coordinates and charge of atoms of the first 
 # molecule - at the "fish"/"puppy" properties
 for atom in s[MolIdx(0)].atoms():
-    print("%s : coords = %s, charge = %s" % \ 
-      (atom, atom.property("fish"), atom.property("puppy"))
+    print("%s : coords = %s, charge = %s" % \
+      (atom, atom.property("fish"), atom.property("puppy")))
 ```
