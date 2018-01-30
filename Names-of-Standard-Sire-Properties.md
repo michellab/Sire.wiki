@@ -57,9 +57,12 @@ from Sire.IO import *
 from Sire.Mol import *
 
 # load the molecules
-s = MoleculeParser.read("file.top", "file.crd", {"coordinates":"fish", "charge":"puppy"})
+s = MoleculeParser.read("file.top", "file.crd", \
+        {"coordinates":"fish", "charge":"puppy"})
 
-# print the coordinates and charge of atoms of the first molecule - at the "fish"/"puppy" properties
+# print the coordinates and charge of atoms of the first 
+# molecule - at the "fish"/"puppy" properties
 for atom in s[MolIdx(0)].atoms():
-    print("%s : coords = %s, charge = %s" % (atom, atom.property("fish"), atom.property("puppy"))
+    print("%s : coords = %s, charge = %s" % \ 
+      (atom, atom.property("fish"), atom.property("puppy"))
 ```
