@@ -71,8 +71,8 @@ To formalise releases, we will package up source and binary versions of Sire rou
 
 The next two proposed Sire release dates will be;
 
-* 2018.1 : 4 April 2018 - no pull requests accepted after 23 March
 * 2018.2 : 31 August 2018 - no pull requests accepted after 13 August
+* 2018.3 : 21 December 2018 - no pull requests accepted after 7 December
 
 If your feature branch is not ready to merge before the pull request cutoff date for a release, then it will be deferred into the next release.
 
