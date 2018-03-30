@@ -1,9 +1,6 @@
 Please use this page to identify the features or bugfixes that you are currently developing (where a bugfix is, e.g. a large piece of work needed to address a current problem with Sire). Please give an indication as to which of the next four Sire releases you plan to merge this feature. Note that we will use the below to populate the "CHANGELOG" in Sire, and to provide some release notes to explain for users to understand what has changed in each release.
 
-# 2018.1 Plans - pull request closes 23 March 2018
-
-## Finish gromacs GroTop parser (writing) - Owner: chryswoods
-Need to finish the GroTop parser. Currently can only read files. Need to add writing.
+# 2018.2 Plans - pull request closes 13 August 2018
 
 ## INFRASTRUCTURE: Making Sire into a fully fledged Anaconda package - Owner: chryswoods
 The port into Anaconda needs completing, so that "conda install sire" will work with any conda install.
@@ -43,6 +40,8 @@ Sire needs to give out more information about simulation progress, and to also m
 
 ## WISHLIST: Update the Parameter system with types and have checker to find incompatible options - Owner: Unclaimed
 The parameter system used for user options doesn't preserve or check type. This needs to be fixed, so that residue names that are numbers are parsed as strings, and so that, e.g. lengths are not passed in when masses are requested. Also, the Parameter system needs to have a concept of valid combinations of inputs, and also mistyped options, so that the config for a simulation can be validated before run (when it may be too late)
+
+This is being implemented by Lester into BioSimSpace, so we may steal this into Sire.
 
 ## WISHLIST: Better handling on bonding in molecules, and calculation of formal charges - Owner: Unclaimed
 There is a need to be able to calculate formal charges on atoms. Heuristics need to be developed. To help, it must be easier to query the bonding within a molecule. I am proposing to create a query interface, called AtomBonding, e.g.
